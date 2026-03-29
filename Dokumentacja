@@ -1,0 +1,100 @@
+# TaskManager WPF
+
+## 1. Wstęp i cel projektu
+
+**Opis aplikacji:**  
+TaskManager WPF to prosta aplikacja do zarządzania codziennymi zadaniami (To-Do). Użytkownik może dodawać zadania, oznaczać je jako wykonane oraz usuwać niepotrzebne. Program jest przeznaczony dla osób, które chcą w prosty sposób organizować swoje obowiązki.
+
+**Nazwa projektu:**  
+**TaskManager WPF**
+
+**Główne funkcje:**  
+- Dodawanie nowych zadań do listy  
+- Usuwanie istniejących zadań  
+- Oznaczanie zadań jako wykonane (checkbox)  
+- Automatyczne zapisywanie zadań w pliku `tasks.json`  
+- Wczytywanie listy zadań przy uruchomieniu aplikacji  
+
+**Makiety UI:**  
+[ Wpisz zadanie ][Dodaj]
+
+☐ Zadanie 1 [Usuń]
+☑ Zadanie 2 [Usuń]
+
+
+**User Stories:**  
+- „Jako użytkownik, chcę dodawać zadania, aby zapisywać swoje obowiązki”.  
+- „Jako użytkownik, chcę oznaczać zadania jako wykonane, aby śledzić postęp”.  
+- „Jako użytkownik, chcę usuwać zadania, aby pozbyć się nieaktualnych wpisów”.  
+- „Jako użytkownik, chcę widzieć listę zadań, aby mieć kontrolę nad pracą”.
+
+---
+
+## 2. Stos technologiczny
+
+- **Język:** C#  
+- **Framework:** .NET 8.0  
+- **UI Framework:** WPF  
+- **Zarządzanie pakietami:** NuGet  
+- **Sposób przechowywania danych:** plik JSON (`tasks.json`)  
+- **Wzorzec MVVM:**  
+  - **Models** – przechowuje dane (klasa `TaskItem`)  
+  - **ViewModels** – logika aplikacji (klasa `MainViewModel`)  
+  - **Views** – interfejs użytkownika w plikach XAML (`MainWindow.xaml`)  
+
+---
+
+## Struktura plików
+
+/Models
+TaskItem.cs
+/ViewModels
+MainViewModel.cs
+/Commands
+RelayCommand.cs
+/Views
+MainWindow.xaml
+MainWindow.xaml.cs
+tasks.json (automatycznie tworzony przy pierwszym uruchomieniu)
+
+
+---
+
+## Kluczowe mechanizmy
+
+- **Binding (powiązanie danych)** – synchronizacja danych między ViewModel a UI  
+- **ObservableCollection** – automatyczne odświeżanie listy po zmianach  
+- **ICommand (RelayCommand)** – obsługa przycisków w MVVM  
+- **MVVM** – oddzielenie logiki od widoku dla łatwiejszego utrzymania  
+- **Zapis i odczyt JSON** – trwałe przechowywanie listy zadań  
+
+---
+
+## User Stories (przykłady)
+
+**Lista zadań / To-Do:**  
+- „Jako użytkownik, chcę dodawać zadania, aby zapisywać swoje obowiązki”.  
+- „Jako użytkownik, chcę oznaczać zadania jako wykonane, aby śledzić postęp”.  
+- „Jako użytkownik, chcę usuwać zadania, aby pozbyć się nieaktualnych wpisów”.  
+- „Jako użytkownik, chcę widzieć listę zadań, aby mieć kontrolę nad pracą”.  
+
+**Dodatkowe przykłady branżowe (inspiracja):**  
+
+- **E-commerce:**  
+  „Jako klient sklepu internetowego, chcę filtrować produkty według ceny, abym mógł szybciej znaleźć interesujące mnie oferty”.  
+
+- **Aplikacja podróżnicza:**  
+  „Jako podróżny, chcę wyszukiwać loty i rezerwować bilety, aby łatwo planować podróże”.  
+
+- **System kont/logowania:**  
+  „Jako użytkownik, chcę logować się do systemu przez Google, aby szybciej uzyskać dostęp do danych”.  
+
+- **Narzędzia administracyjne:**  
+  „Jako administrator, chcę edytować stronę artykułu, aby dokonywać korekty treści”.  
+
+---
+
+Uwagi końcowe
+
+Projekt jest prosty, ale kompletny i zgodny z MVVM. Można go łatwo rozbudować o dodatkowe funkcjonalności, np. filtrowanie zadań, przekreślanie zrobionych pozycji lub licznik zadań.
+
